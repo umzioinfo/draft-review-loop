@@ -1,0 +1,1 @@
+Uploads are twice as fast and now support PNG, JPEG and TIFF up to 50 MB each.

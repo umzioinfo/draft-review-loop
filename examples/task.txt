@@ -1,0 +1,2 @@
+Write one English release note for users. Correct the draft using only the supplied evidence.
+State the exact upload limit and supported formats. Remove unsupported claims.
