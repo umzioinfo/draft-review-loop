@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+.env
+.env.*
+.codex/
+.draft-review-loop/
+runs/
+private/
+*.log
