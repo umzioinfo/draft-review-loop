@@ -1,4 +1,5 @@
 # Draft Review Loop
+[![M8ven Score](https://m8ven.ai/badge/mcp/umzioinfo-draft-review-loop-px2u6s?v=ab38786db5a15ca1799afe34c5295ead)](https://m8ven.ai/mcp/umzioinfo-draft-review-loop-px2u6s?s=readme).
 
 Review a draft against a task and supplied evidence before passing it on to another program. A small Python controller calls the Codex CLI, checks each response and writes the reviewed text to standard output only when the review passes. Use it from the command line or as a local MCP tool.
 
