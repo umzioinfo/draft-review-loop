@@ -24,6 +24,8 @@ python3 -m unittest discover -s tests
 
 Die Demo spielt zwei vorgegebene Antworten durch die echte Prüflogik. Einmal gibt sie den korrigierten Text aus. Beim zweiten Versuch meldet der Prüfer einen fehlenden Beleg und das Programm hält den Text zurück. Die Demo arbeitet in einem temporären Ordner. Der Status zeigt die verfügbaren Funktionen. Die Anmeldung prüft er dabei nicht.
 
+Der [Benchmark-Pilot (Englisch)](benchmarks/README.md) enthält drei synthetische Fälle und feste Bewertungskriterien. `python3 benchmark.py` prüft die tatsächliche CLI mit vorgegebenen Antworten, ohne Modellaufrufe. Das ist kein Nachweis der Modellqualität.
+
 ## Einen Text mit Codex prüfen
 
 Installiere die [Codex CLI](https://developers.openai.com/codex/cli/) und melde dich mit ChatGPT an. Der Befehl `codex` muss auffindbar sein. Auf dem Mac sucht das Programm zusätzlich in der ChatGPT-App. Bei einer echten Prüfung geht der eingegebene Text an OpenAI. Die Aufrufe verbrauchen Codex-Kontingent.
