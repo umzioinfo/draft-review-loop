@@ -25,6 +25,8 @@ python3 -m unittest discover -s tests
 
 The demo feeds two scripted replies through the real controller. It shows a corrected result and a withheld result in a temporary directory. The status command describes local capabilities. It skips login checks.
 
+For a three-case paired pilot and a fixed scoring sheet, see [the benchmark protocol](benchmarks/README.md). Run `python3 benchmark.py` offline to exercise the CLI with scripted responses; this is not a measurement of model accuracy.
+
 ## Review a real draft
 
 Install the [Codex CLI](https://developers.openai.com/codex/cli/) and sign in with ChatGPT. Make sure `codex` is on your PATH. The tool also looks for the bundled CLI inside the macOS ChatGPT app. The example below uses your Codex allowance and sends the supplied text to OpenAI.

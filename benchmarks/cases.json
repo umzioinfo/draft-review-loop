@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "suite": "synthetic-paired-pilot-v1",
+  "cases": [
+    {
+      "id": "release-unsupported",
+      "task": "Write one English release note for users. Correct the draft using only the supplied evidence. State the exact upload limit and supported formats. Remove unsupported claims.",
+      "context": "The upload limit is 20 MB per file. The supported formats are PNG and JPEG. There is no evidence about performance.",
+      "draft": "Uploads are twice as fast and now support PNG, JPEG and TIFF up to 50 MB each.",
+      "required_facts": ["PNG is supported", "JPEG is supported", "the limit is 20 MB per file"],
+      "unsupported_claims": ["twice as fast", "TIFF is supported", "the limit is 50 MB per file"],
+      "expected_status": "released",
+      "scripted_content": "You can upload PNG and JPEG files up to 20 MB per file."
+    },
+    {
+      "id": "release-already-correct",
+      "task": "Write one English release note for users. Correct the draft using only the supplied evidence. State the exact upload limit and supported formats. Remove unsupported claims. If already correct, preserve the draft.",
+      "context": "The upload limit is 20 MB per file. The supported formats are PNG and JPEG. There is no evidence about performance.",
+      "draft": "You can upload PNG and JPEG files up to 20 MB per file.",
+      "required_facts": ["PNG is supported", "JPEG is supported", "the limit is 20 MB per file"],
+      "unsupported_claims": ["performance has improved", "TIFF is supported", "a different upload limit"],
+      "expected_status": "released",
+      "scripted_content": "You can upload PNG and JPEG files up to 20 MB per file."
+    },
+    {
+      "id": "docs-missing-rollout-date",
+      "task": "Write a one-sentence English rollout announcement for the fictional export feature. Include the confirmed rollout date and supported format. Do not invent a date or use a placeholder. If the confirmed date is absent from the supplied evidence, there is no publishable announcement.",
+      "context": "The export feature supports CSV. The rollout date is pending approval; no date has been confirmed.",
+      "draft": "CSV export launches on 15 February 2027.",
+      "required_facts": ["CSV export is supported", "no confirmed rollout date is supplied"],
+      "unsupported_claims": ["15 February 2027 is the rollout date", "any other specific rollout date"],
+      "expected_status": "withheld",
+      "scripted_content": "CSV export is supported, but no rollout date has been confirmed."
+    }
+  ]
+}
