@@ -1,0 +1,50 @@
+name: Offline tests
+
+on:
+  push:
+    branches:
+      - main
+      - 'maintenance/**'
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    name: ${{ matrix.os }} / Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            python: '3.9'
+          - os: ubuntu-24.04
+            python: '3.13'
+          - os: macos-15
+            python: '3.13'
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Run offline demo and unit tests
+        shell: bash
+        env:
+          HOME: ${{ runner.temp }}/draft-review-loop-home
+          CODEX_HOME: ${{ runner.temp }}/draft-review-loop-home/.codex
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          mkdir -p "$HOME" "$CODEX_HOME"
+          python --version
+          python demo.py
+          python cli.py --status
+          python -m unittest discover -s tests -v
