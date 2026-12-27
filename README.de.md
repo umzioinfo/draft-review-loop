@@ -52,6 +52,19 @@ Bei Erfolg gibt das Programm den geprüften Text aus und endet mit dem Wert `0`.
 
 Fortschritt und der optionale Prüfbeleg erscheinen im getrennten Diagnosekanal. Vor der Freigabe prüft das Programm mit digitalen Prüfsummen, ob die gespeicherten Fassungen zusammenpassen. Das betrifft nur Text, den du durch dieses Werkzeug prüfst.
 
+### Geprüfte Fassung lokal an ein anderes Programm übergeben
+
+Eine direkte Umleitung mit `> accepted.txt` leert die bisherige Datei bereits vor der Prüfung, auch wenn sie später scheitert. Das [Dateiübergabe-Beispiel](examples/review_to_file.py) ersetzt die Datei erst, wenn die tatsächliche CLI erfolgreich endet und einen nicht leeren Text liefert. Im Projektordner:
+
+```sh
+mkdir -p -m 700 private
+python3 examples/review_to_file.py --task-file examples/task.txt \
+  --context-file examples/context.txt --draft-file examples/draft.txt \
+  --output private/accepted.txt
+```
+
+Dieses Beispiel führt eine **echte Codex-Prüfung** aus, mit demselben Datenversand und Kontingentverbrauch wie oben. Bei verweigerter Freigabe oder Prüffehler bleibt eine vorhandene Fassung unverändert. Falls vorher keine Datei existierte, wird keine angelegt. Prüfe immer den aktuellen Rückgabewert vor der Weiterverarbeitung: Eine ältere freigegebene Fassung kann veraltet sein. Verwende einen privaten lokalen Ordner mit nur einem schreibenden Programm, halte die Ausgabe aus Git heraus und verwende keine Eingabedatei als Ziel. Dies ist eine lokale Übergabe, keine Veröffentlichung oder Garantie gegen Systemabstürze. Die Offline-Tests spielen beide Ergebnisse mit vorgegebenen Prüfantworten durch.
+
 ## In Codex einbinden
 
 Über die Werkzeugschnittstelle MCP kann Codex die Prüfung direkt aufrufen. Trage dazu in der Datei `config.toml` von Codex den folgenden Abschnitt mit dem tatsächlichen vollständigen Dateipfad ein. [Anleitung von OpenAI](https://learn.chatgpt.com/docs/extend/mcp)

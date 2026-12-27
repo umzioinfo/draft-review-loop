@@ -53,6 +53,19 @@ The budget includes drafting. Use `--pilot` for a 60-second standard run. A stan
 - Progress and optional receipt metadata go to standard error. The receipt links rounds using request IDs and SHA-256 digests. The controller re-reads the saved rounds and checks the chain before it releases the result.
 - The model judges the text. It can miss mistakes. Supply your evidence and run any real tests separately. The review does not browse, execute the submitted code or evaluate media. The release decision applies only to this tool's output.
 
+### Hand off a reviewed file locally
+
+Directly redirecting to a filename with `> accepted.txt` truncates it before the review starts, even if the review later fails. The [file handoff example](examples/review_to_file.py) instead replaces a local file only after the actual CLI returns success and nonempty text. From the repository root:
+
+```sh
+mkdir -p -m 700 private
+python3 examples/review_to_file.py --task-file examples/task.txt \
+  --context-file examples/context.txt --draft-file examples/draft.txt \
+  --output private/accepted.txt
+```
+
+This example makes a **live Codex review**, with the same data and allowance implications as above. If the review is withheld or fails, an earlier accepted file remains unchanged (or no file is created). Always check the current exit code before consuming that file: an earlier accepted result may be stale. Use a private local directory with one writer, keep the output out of Git, and do not point at an input file. This is a local handoff, not publication or a crash-recovery guarantee. The offline test suite exercises both outcomes using scripted reviews.
+
 ## Optional MCP connection
 
 Add the following section to your Codex `config.toml`, replacing the example path with the absolute path to this checkout. See [Codex MCP configuration](https://learn.chatgpt.com/docs/extend/mcp).
