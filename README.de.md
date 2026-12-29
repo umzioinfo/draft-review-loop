@@ -54,16 +54,23 @@ Fortschritt und der optionale Prüfbeleg erscheinen im getrennten Diagnosekanal.
 
 ### Geprüfte Fassung lokal an ein anderes Programm übergeben
 
-Eine direkte Umleitung mit `> accepted.txt` leert die bisherige Datei bereits vor der Prüfung, auch wenn sie später scheitert. Das [Dateiübergabe-Beispiel](examples/review_to_file.py) ersetzt die Datei erst, wenn die tatsächliche CLI erfolgreich endet und einen nicht leeren Text liefert. Im Projektordner:
+Eine direkte Umleitung mit `> accepted.txt` leert die bisherige Datei bereits vor der Prüfung, auch wenn sie später scheitert. Das [Dateiübergabe-Beispiel](examples/review_to_file.py) ersetzt die Datei erst, wenn die tatsächliche CLI erfolgreich endet und einen nicht leeren Text liefert. Teste diese Übergabe ohne Codex-Konto und Modellaufrufe. Führe in einer ausgecheckten Projektfassung, die das Beispiel enthält, folgenden Befehl aus:
 
 ```sh
-mkdir -p -m 700 private
+python3 -m unittest discover -s tests -p 'test_review_to_file.py' -v
+```
+
+Die neun Tests verwenden temporäre Dateien und vorgegebene Prüfantworten. Sie zeigen unter anderem, dass eine erfolgreich geprüfte Fassung die alte ersetzt und eine verweigerte Freigabe die alte Fassung unverändert lässt. Sie messen nicht die Modellqualität.
+
+Erstelle für eine echte Prüfung im Projektordner einen privaten Ordner mit `mkdir -m 700 private`. Falls er bereits existiert, prüfe zuerst, ob er dir gehört, kein symbolischer Link ist und ausschließlich dir Zugriff gewährt (Dateirechte 700). Verwende keinen gemeinsam genutzten Ordner. Führe anschließend aus:
+
+```sh
 python3 examples/review_to_file.py --task-file examples/task.txt \
   --context-file examples/context.txt --draft-file examples/draft.txt \
   --output private/accepted.txt
 ```
 
-Dieses Beispiel führt eine **echte Codex-Prüfung** aus, mit demselben Datenversand und Kontingentverbrauch wie oben. Bei verweigerter Freigabe oder Prüffehler bleibt eine vorhandene Fassung unverändert. Falls vorher keine Datei existierte, wird keine angelegt. Prüfe immer den aktuellen Rückgabewert vor der Weiterverarbeitung: Eine ältere freigegebene Fassung kann veraltet sein. Verwende einen privaten lokalen Ordner mit nur einem schreibenden Programm, halte die Ausgabe aus Git heraus und verwende keine Eingabedatei als Ziel. Dies ist eine lokale Übergabe, keine Veröffentlichung oder Garantie gegen Systemabstürze. Die Offline-Tests spielen beide Ergebnisse mit vorgegebenen Prüfantworten durch.
+Dieses Beispiel führt eine **echte Codex-Prüfung** aus, mit demselben Datenversand und Kontingentverbrauch wie oben. Bei verweigerter Freigabe oder Prüffehler bleibt eine vorhandene Fassung unverändert. Falls vorher keine Datei existierte, wird keine angelegt. Prüfe immer den aktuellen Rückgabewert vor der Weiterverarbeitung: Eine ältere freigegebene Fassung kann veraltet sein. Verwende einen privaten lokalen Ordner mit nur einem schreibenden Programm, halte die Ausgabe aus Git heraus und verwende keine Eingabedatei als Ziel. Dies ist eine lokale Übergabe, keine Veröffentlichung oder Garantie gegen Systemabstürze.
 
 ## In Codex einbinden
 
@@ -76,7 +83,7 @@ args = ["/absoluter/pfad/zu/draft-review-loop/mcp_server.py"]
 tool_timeout_sec = 660
 ```
 
-Verbinde das Werkzeug neu und rufe zuerst `status` auf. Für `pruefe_ergebnis` ist der Auftrag `task` erforderlich. Optional sind `context`, `draft` und `mode`. Das Werkzeug bearbeitet pro Prozess einen Auftrag gleichzeitig. Bei `withheld` erhältst du einen Fehlercode. Bei `released` erhältst du die geprüfte Fassung.
+Verbinde das Werkzeug neu und rufe zuerst `status` auf. `ready` bedeutet nur, dass der lokale MCP-Server antwortet; Codex-Anmeldung und Modell werden dabei nicht geprüft. Echte Prüfungen laufen über OpenAI, nicht über ein lokales Modell. Für `pruefe_ergebnis` ist der Auftrag `task` erforderlich. Optional sind `context`, `draft` und `mode`. Das Werkzeug bearbeitet pro Prozess einen Auftrag gleichzeitig. Bei `withheld` erhältst du einen Fehlercode. Bei `released` erhältst du die geprüfte Fassung.
 
 ## Daten und Voraussetzungen
 

@@ -55,16 +55,23 @@ The budget includes drafting. Use `--pilot` for a 60-second standard run. A stan
 
 ### Hand off a reviewed file locally
 
-Directly redirecting to a filename with `> accepted.txt` truncates it before the review starts, even if the review later fails. The [file handoff example](examples/review_to_file.py) instead replaces a local file only after the actual CLI returns success and nonempty text. From the repository root:
+Directly redirecting to a filename with `> accepted.txt` truncates it before the review starts, even if the review later fails. The [file handoff example](examples/review_to_file.py) instead replaces a local file only after the actual CLI returns success and nonempty text. Try this handoff without a Codex account or model calls. From a repository checkout containing the example, run:
 
 ```sh
-mkdir -p -m 700 private
+python3 -m unittest discover -s tests -p 'test_review_to_file.py' -v
+```
+
+These nine tests use temporary files and scripted reviews, including replacement after a successful review and preservation after a withheld review. They do not measure model quality.
+
+For a real review, create a private directory from the repository root with `mkdir -m 700 private`. If it already exists, first verify that it is a directory you own, not a symlink, with owner-only permissions (700). Do not use a shared directory. Then run:
+
+```sh
 python3 examples/review_to_file.py --task-file examples/task.txt \
   --context-file examples/context.txt --draft-file examples/draft.txt \
   --output private/accepted.txt
 ```
 
-This example makes a **live Codex review**, with the same data and allowance implications as above. If the review is withheld or fails, an earlier accepted file remains unchanged (or no file is created). Always check the current exit code before consuming that file: an earlier accepted result may be stale. Use a private local directory with one writer, keep the output out of Git, and do not point at an input file. This is a local handoff, not publication or a crash-recovery guarantee. The offline test suite exercises both outcomes using scripted reviews.
+This example makes a **live Codex review**, with the same data and allowance implications as above. If the review is withheld or fails, an earlier accepted file remains unchanged (or no file is created). Always check the current exit code before consuming that file: an earlier accepted result may be stale. Use a private local directory with one writer, keep the output out of Git, and do not point at an input file. This is a local handoff, not publication or a crash-recovery guarantee.
 
 ## Optional MCP connection
 
@@ -77,7 +84,7 @@ args = ["/absolute/path/to/draft-review-loop/mcp_server.py"]
 tool_timeout_sec = 660
 ```
 
-Reconnect the server and call `status` first. The review tool is named `pruefe_ergebnis`. It accepts `task` and optional `context`, `draft` and `mode` strings. Each server process handles one review at a time. When the result is `withheld`, the tool omits the draft. Inspect the error code before deciding whether to retry.
+Reconnect the server and call `status` first. A `ready` response means the local MCP server answered; it does not check your Codex login or model. Actual reviews use OpenAI, not a local model. The review tool is named `pruefe_ergebnis`. It accepts `task` and optional `context`, `draft` and `mode` strings. Each server process handles one review at a time. When the result is `withheld`, the tool omits the draft. Inspect the error code before deciding whether to retry.
 
 ## Data handling and compatibility
 
